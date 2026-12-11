@@ -48,3 +48,4 @@ Consulter et appliquer les skills dédiés dans `.agents/skills/` selon la tâch
 - `atdd-feature-cycle` : orchestration complète du cycle ATDD sur ce projet.
 - `telemetry-protocol` : évolution du parseur de trames (`v1`/`v2`), seuils d'alerte et fenêtre de passage.
 - `playwright-e2e-verify` : écriture, exécution et débogage des tests E2E Playwright et parité CI.
+- `coverage-badge` : ajout réutilisable d'un badge de couverture SVG + rapport HTML sans service tiers (`gh-pages` + `?raw=true`).
