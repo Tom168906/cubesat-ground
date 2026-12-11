@@ -9,6 +9,7 @@
   "scripts": {
     "start": "http-server src -p 4173 -c-1",
     "test:unit": "node --test tests/unit/*.test.js",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/unit/*.test.js && node scripts/generate-coverage-badge.mjs",
     "test:e2e": "playwright test",
     "test": "npm run test:unit && npm run test:e2e"
   },

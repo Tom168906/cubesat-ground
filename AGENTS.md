@@ -18,6 +18,7 @@ Ce fichier définit les règles permanentes pour tout agent travaillant sur `cub
 
 - `npm start` : démarre le serveur local (`http-server src -p 4173 -c-1`) sur `http://127.0.0.1:4173`.
 - `npm run test:unit` : exécute les tests unitaires (`node --test tests/unit/*.test.js`).
+- `npm run test:coverage` : exécute les tests unitaires avec couverture LCOV et génère `coverage/report/badges/coverage.svg` + `coverage/report/index.html`.
 - `npm run test:e2e` : exécute les tests Playwright (`playwright test`).
 - `npm test` : enchaîne `npm run test:unit && npm run test:e2e`.
 

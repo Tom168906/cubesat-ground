@@ -35,14 +35,21 @@ jobs:
       - name: Installer les dépendances npm
         run: npm ci
 
-      - name: Exécuter les tests unitaires
-        run: npm run test:unit
+      - name: Exécuter les tests unitaires et mesurer la couverture
+        run: npm run test:coverage
 
       - name: Installer Chromium (headless shell) et ses dépendances
         run: npx playwright install --with-deps --only-shell chromium
         
       - name: Exécuter les tests fonctionnels (E2E)
         run: npm run test:e2e
+
+      - name: Publier le rapport et le badge de couverture en artefact
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: coverage/report/
+          retention-days: 7
 
       - name: Publier le rapport Playwright en cas d'échec
         if: failure()
@@ -57,7 +64,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     # Un déploiement en cours n'est jamais interrompu, les suivants attendent
@@ -73,13 +80,33 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Récupérer le rapport et le badge de couverture
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-report
+          path: coverage-report
+
+      - name: Publier le badge et le rapport de couverture sur la branche gh-pages
+        if: github.event_name != 'pull_request'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: coverage-report
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Préparer les fichiers statiques GitHub Pages (src/ + coverage/)
+        run: |
+          mkdir -p _site/coverage
+          cp -r src/. _site/
+          cp -r coverage-report/. _site/coverage/
+
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Empaqueter les fichiers statiques (src/)
+      - name: Empaqueter les fichiers statiques (_site/)
         uses: actions/upload-pages-artifact@v5
         with:
-          path: "src"
+          path: "_site"
 
       - name: Déployer sur GitHub Pages
         id: deployment
