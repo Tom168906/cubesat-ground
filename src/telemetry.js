@@ -1,4 +1,19 @@
 /**
+ * Valide et convertit un champ numérique requis d'une trame de télémétrie.
+ */
+function parseNumericField(fields, key, label) {
+  const rawValue = fields[key];
+  if (rawValue === undefined || rawValue.trim() === "") {
+    return { valid: false, error: `Champ ${key} manquant` };
+  }
+  const value = Number(rawValue);
+  if (!Number.isFinite(value)) {
+    return { valid: false, error: `Valeur de ${label} invalide` };
+  }
+  return { valid: true, value };
+}
+
+/**
  * Parse une ligne de télémétrie simplifiée au format :
  * - v1 : "SAT1|BAT:78|TEMP:24|MODE:NOMINAL"
  * - v2 : "V2|SAT1|BAT:78|TEMP:24|SOLAR:1|MODE:NOMINAL"
@@ -17,7 +32,7 @@ export function parseTelemetryFrame(rawLine) {
     return { valid: false, error: "Identifiant satellite manquant" };
   }
   const minParts = offset + 1;
-  if(parts.length <= minParts) {
+  if (parts.length <= minParts) {
     return { valid: false, error: "Aucune donnée fournie" };
   }
   const fields = {};
@@ -29,13 +44,19 @@ export function parseTelemetryFrame(rawLine) {
     fields[key] = value;
   }
 
-  const battery = Number(fields.BAT);
-  const temp = Number(fields.TEMP);
+  const batteryResult = parseNumericField(fields, "BAT", "batterie");
+  if (!batteryResult.valid) {
+    return batteryResult;
+  }
 
-  // Piège intentionnel : si TEMP est absent (trame tronquée), Number(undefined) -> NaN,
-  // mais on ne bloque pas l'archivage ni l'alerte correctement.
-  const alert =
-    Number.isNaN(battery) || battery < 20 || Number.isNaN(temp) || temp > 45;
+  const tempResult = parseNumericField(fields, "TEMP", "température");
+  if (!tempResult.valid) {
+    return tempResult;
+  }
+
+  const battery = batteryResult.value;
+  const temp = tempResult.value;
+  const alert = battery < 20 || temp > 45;
 
   return {
     valid: true,
