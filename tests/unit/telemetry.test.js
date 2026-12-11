@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseTelemetryFrame, evaluatePassWindow } from "../../src/telemetry.js";
+import {
+  parseTelemetryFrame,
+  evaluatePassWindow,
+  filterAlertFrames,
+  countAlertFrames,
+} from "../../src/telemetry.js";
 
 test("parse une trame v1 nominale", () => {
   const res = parseTelemetryFrame("SAT1|BAT:85|TEMP:21|MODE:NOMINAL");
@@ -54,4 +59,26 @@ test("rejette une trame tronquée sans champ BAT", () => {
 test("rejette une trame avec valeur TEMP vide ou non numérique", () => {
   assert.equal(parseTelemetryFrame("SAT1|BAT:80|TEMP:|MODE:NOMINAL").valid, false);
   assert.equal(parseTelemetryFrame("SAT1|BAT:80|TEMP:abc|MODE:NOMINAL").valid, false);
+});
+
+test("compte les trames en alerte dans une liste", () => {
+  const frames = [
+    parseTelemetryFrame("SAT1|BAT:85|TEMP:21|MODE:NOMINAL"),
+    parseTelemetryFrame("SAT1|BAT:15|TEMP:22|MODE:SAFE"),
+    parseTelemetryFrame("V2|SAT2|BAT:70|TEMP:50|SOLAR:1|MODE:PAYLOAD"),
+  ];
+  assert.equal(countAlertFrames(frames), 2);
+  assert.equal(countAlertFrames([]), 0);
+  assert.equal(countAlertFrames(null), 0);
+});
+
+test("filtre uniquement les trames en alerte quand activé", () => {
+  const nominal = parseTelemetryFrame("SAT1|BAT:85|TEMP:21|MODE:NOMINAL");
+  const lowBat = parseTelemetryFrame("SAT1|BAT:15|TEMP:22|MODE:SAFE");
+  const highTemp = parseTelemetryFrame("V2|SAT2|BAT:70|TEMP:50|SOLAR:1|MODE:PAYLOAD");
+  const frames = [nominal, lowBat, highTemp];
+
+  assert.deepEqual(filterAlertFrames(frames, true), [lowBat, highTemp]);
+  assert.deepEqual(filterAlertFrames(frames, false), frames);
+  assert.deepEqual(filterAlertFrames(null, true), []);
 });

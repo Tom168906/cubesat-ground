@@ -81,3 +81,20 @@ export function evaluatePassWindow(elevationDeg, minElevationDeg = 15) {
     minElevationDeg,
   };
 }
+
+/**
+ * Filtre les trames de télémétrie en ne conservant que celles en alerte si `onlyAlerts` est vrai.
+ */
+export function filterAlertFrames(frames, onlyAlerts = true) {
+  if (!Array.isArray(frames)) {
+    return [];
+  }
+  return onlyAlerts ? frames.filter((frame) => Boolean(frame?.alert)) : [...frames];
+}
+
+/**
+ * Compte le nombre de trames en alerte dans un historique de trames décodées.
+ */
+export function countAlertFrames(frames) {
+  return filterAlertFrames(frames, true).length;
+}
