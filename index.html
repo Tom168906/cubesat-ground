@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CubeSat 3U — Rapport de couverture</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+      main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+      header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+      h1 { margin: 0; font-size: 1.5rem; }
+      .subtitle { color: #94a3b8; font-size: 0.9rem; margin-top: 0.25rem; }
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+      .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1rem; }
+      .card-label { font-size: 0.85rem; color: #94a3b8; }
+      .card-value { font-size: 1.75rem; font-weight: 700; margin-top: 0.25rem; }
+      .card-detail { font-size: 0.85rem; color: #cbd5e1; margin-top: 0.25rem; }
+      table { width: 100%; border-collapse: collapse; background: #1e293b; border: 1px solid #334155; border-radius: 8px; overflow: hidden; }
+      th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+      th { background: #0b1220; color: #94a3b8; font-weight: 600; }
+      .bar-wrap { display: inline-block; width: 90px; height: 10px; background: #334155; border-radius: 999px; overflow: hidden; vertical-align: middle; margin-right: 0.5rem; }
+      .bar-fill { height: 100%; }
+      .pct { font-weight: 600; }
+      footer { margin-top: 1.5rem; font-size: 0.8rem; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+      a { color: #38bdf8; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Rapport de couverture — Station Sol CubeSat 3U</h1>
+          <div class="subtitle">Tests unitaires (<code>node --test</code>, périmètre <code>src/**/*.js</code>)</div>
+        </div>
+        <img src="./badges/coverage.svg" alt="Badge de couverture des tests" />
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <div class="card-label">Lignes</div>
+          <div class="card-value">92.8%</div>
+          <div class="card-detail">77 / 83</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Branches</div>
+          <div class="card-value">86.7%</div>
+          <div class="card-detail">26 / 30</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Fonctions</div>
+          <div class="card-value">100%</div>
+          <div class="card-detail">3 / 3</div>
+        </div>
+      </section>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Fichier</th>
+            <th>Couverture</th>
+            <th>Lignes</th>
+            <th>Branches</th>
+            <th>Fonctions</th>
+            <th>Lignes non couvertes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td><code>src/telemetry.js</code></td>
+              <td>
+                <div class="bar-wrap">
+                  <div class="bar-fill" style="width:92.8%;background:#4c1;"></div>
+                </div>
+                <span class="pct">92.8%</span>
+              </td>
+              <td>77 / 83</td>
+              <td>26 / 30</td>
+              <td>3 / 3</td>
+              <td><code>32, 33, 42, 43, 76, 77</code></td>
+            </tr>
+        </tbody>
+      </table>
+
+      <footer>
+        <span>Généré le 2026-12-11T15:11:49.004Z</span>
+        <a href="../">← Retour à la Station Sol CubeSat 3U</a>
+      </footer>
+    </main>
+  </body>
+</html>
